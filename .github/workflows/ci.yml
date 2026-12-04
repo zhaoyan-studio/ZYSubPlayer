@@ -1,0 +1,36 @@
+name: CI
+
+# 说明：本项目要求 macOS 26 SDK（SpeechAnalyzer 只有 26+ 才有），
+# GitHub 托管的 macos runner 目前给不到 26 SDK，所以这里先做
+# 「有 26 SDK 就真编译，没有就跳过并说明原因」，避免红灯误导贡献者。
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 检查 SDK 版本
+        id: sdk
+        run: |
+          SDK=$(xcrun --show-sdk-version)
+          echo "sdk=$SDK" >> "$GITHUB_OUTPUT"
+          MAJOR=${SDK%%.*}
+          if [ "$MAJOR" -ge 26 ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::runner 上的 SDK 是 $SDK，低于 26，本次跳过编译（本项目需要 macOS 26 SDK）"
+          fi
+
+      - name: swift build
+        if: steps.sdk.outputs.ok == 'true'
+        run: swift build -v
+
+      - name: 跳过说明
+        if: steps.sdk.outputs.ok != 'true'
+        run: echo "未编译：需要 macOS 26 SDK。请在本地 macOS 26 上执行 swift build 验证。"

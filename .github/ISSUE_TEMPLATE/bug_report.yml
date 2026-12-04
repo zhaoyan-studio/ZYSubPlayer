@@ -1,0 +1,51 @@
+name: Bug 报告
+description: 字幕不对、卡住、崩溃、界面问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先搜一下已有 issue。**字幕比语音早/晚**这类问题，请务必附上出问题的时间点（分钟:秒）和当时的字幕文本，否则没法复现。
+  - type: input
+    id: version
+    attributes:
+      label: ZYSubPlayer 版本
+      description: 菜单「关于」里，或 Info.plist 的 CFBundleVersion（时间戳）
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: macOS 版本与芯片
+      placeholder: 例如 macOS 27.0.1 / M2 Pro
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 字幕模式
+      options:
+        - 预扫描（默认）
+        - 实时
+        - 关闭字幕 / 未涉及字幕
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 现象与复现步骤
+      placeholder: 1. 打开 xxx.mp4（时长约 xx 分钟）\n2. 播到第 3 分钟\n3. 字幕比语音早 4 秒左右
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: scan.log（如有）
+      description: 把 ~/Library/Logs/ZYSubPlayer/scan.log 末尾 50 行贴上来；有「时间轴漂移警告」请特别标注
+      render: text
+  - type: input
+    id: media
+    attributes:
+      label: 素材信息
+      description: 编码 / 时长 / 采样率（能复现的最小片段最好）。**不要上传有版权的完整片源**

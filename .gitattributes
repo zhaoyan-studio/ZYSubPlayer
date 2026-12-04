@@ -1,0 +1,6 @@
+*.swift text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+*.pbxproj text eol=lf
+*.png binary
+*.icns binary
