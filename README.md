@@ -102,7 +102,7 @@ CueCacheEntry(coveredUntil: 312.5, completed: false, duration: 5400, locale: "zh
 
 ## 应用图标
 
-`Assets/AppIcon-1024.png` 是图标源图（已去掉生成水印、只留 Z 标志，圆角外透明）；`Assets/logo.png` 是带 `zyplayer` 字样的完整 logo，可用于关于页/宣传。打包时 `build.sh` 用 `sips` 生成完整 iconset、`iconutil` 转 `AppIcon.icns`，并写入 `CFBundleIconFile`。
+`Assets/AppIcon-1024.png` 是图标源图（已去掉生成水印、只留 Z 标志，圆角外透明），README 顶部那张展示图由它加应用窗口截图合成。打包时 `build.sh` 用 `sips` 生成完整 iconset、`iconutil` 转 `AppIcon.icns`，并写入 `CFBundleIconFile`。
 
 ## 实测踩到的十个坑
 
@@ -190,10 +190,11 @@ CueCacheEntry(coveredUntil: 312.5, completed: false, duration: 5400, locale: "zh
 - Apple Silicon（当前构建 target 为 arm64）
 - 只需 Command Line Tools，不需要 Xcode
 - 需要系统已安装中文语音模型（本机 zh-CN / zh-TW 均可）
+- Release 里下载的 `.app` 没有开发者签名与公证，首次打开请**右键 → 打开**（或 `xattr -dr com.apple.quarantine ZYSubPlayer.app`）
 
 ## 许可
 
-[MIT](LICENSE)（把 `LICENSE` 里的年份与署名替换成你自己的）。Logo 与图标由作者提供，随仓库按同一许可使用。
+[MIT](LICENSE)，版权归 赵岩 所有（2026）。图标与截图随仓库按同一许可使用。
 
 ## 参与
 
