@@ -50,6 +50,21 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
     <string>需要调用系统语音识别模型，为播放中的音频生成实时字幕。</string>
     <key>NSHumanReadableCopyright</key><string>Copyright © 2026 赵岩</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.video</string>
+    <!-- 允许从 Finder 双击 / open -a 用本 App 打开视频；Rank 用 Alternate 不去抢默认播放器 -->
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeName</key><string>视频文件</string>
+            <key>CFBundleTypeRole</key><string>Viewer</string>
+            <key>LSHandlerRank</key><string>Alternate</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>public.movie</string>
+                <string>public.mpeg-4</string>
+                <string>com.apple.quicktime-movie</string>
+            </array>
+        </dict>
+    </array>
 </dict>
 </plist>
 PLIST

@@ -1,10 +1,12 @@
-# ZYSubPlayer — a macOS video player with built-in subtitles
+# ZYSubPlayer — a macOS player that generates subtitles in real time
 
 English | [中文](README.md)
 
+![ZYSubPlayer generating Chinese subtitles locally](docs/screenshot.png)
+
 Plays with `AVPlayer`, taps the player's own audio pipeline for PCM, transcribes with `SpeechAnalyzer`, overlays subtitles, exports SRT. **Fully local, no telemetry, no network access.**
 
-<!-- 截图：发布前放 docs/screenshot.png（16:10），再加一段 10 秒 GIF：字幕跟着语音滚 + 浮窗 -->
+<!-- 待补：10 秒 GIF（字幕跟着语音滚 + 浮窗） -->
 
 > A 10-second GIF of subtitles scrolling in sync is worth more than any paragraph here.
 

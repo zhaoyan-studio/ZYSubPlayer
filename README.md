@@ -1,6 +1,8 @@
-# ZYSubPlayer — 带字幕的 macOS 播放器
+# ZYSubPlayer — 实时生成字幕的 macOS 播放器
 
 中文 | [English](README.en.md)
+
+![ZYSubPlayer：本地实时生成中文字幕](docs/screenshot.png)
 
 AVPlayer 播放 → 从播放器音频管线取 PCM → `SpeechAnalyzer` 转写 → 字幕叠在画面上 → 导出 SRT。
 

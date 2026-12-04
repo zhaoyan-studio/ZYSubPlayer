@@ -27,4 +27,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         false
     }
+
+    /// 从 Finder / `open -a` 传进来的视频文件，直接开播
+    func application(_ application: NSApplication, open urls: [URL]) {
+        guard let url = urls.first(where: { $0.isFileURL }) else { return }
+        MainActor.assumeIsolated {
+            PlayerModel.shared.open(url)
+        }
+    }
 }
