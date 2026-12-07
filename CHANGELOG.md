@@ -2,7 +2,7 @@
 
 版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。本项目为 macOS 26+ 应用，`0.x` 期间 API 与缓存结构都可能变。
 
-## [0.1.0] - 2026-12-04
+## [0.1.0](https://github.com/zhaoyan-studio/ZYSubPlayer/releases/tag/v0.1.0) - 2026-12-04
 
 首个公开版本。
 

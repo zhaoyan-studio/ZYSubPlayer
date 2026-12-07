@@ -2,6 +2,13 @@
 
 中文 | [English](README.en.md)
 
+[![Release](https://img.shields.io/github/v/release/zhaoyan-studio/ZYSubPlayer?label=release)](https://github.com/zhaoyan-studio/ZYSubPlayer/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/zhaoyan-studio/ZYSubPlayer/total)](https://github.com/zhaoyan-studio/ZYSubPlayer/releases)
+![Platform](https://img.shields.io/badge/macOS-26%2B%20%C2%B7%20Apple%20Silicon-black)
+[![License](https://img.shields.io/github/license/zhaoyan-studio/ZYSubPlayer)](LICENSE)
+
+**[⬇ 下载最新版](https://github.com/zhaoyan-studio/ZYSubPlayer/releases/latest)** · 安装包 `ZYSubPlayer-0.1.0-macos26-arm64.zip`（2.5 MB）
+
 ![ZYSubPlayer：本地实时生成中文字幕](docs/screenshot.png)
 
 AVPlayer 播放 → 从播放器音频管线取 PCM → `SpeechAnalyzer` 转写 → 字幕叠在画面上 → 导出 SRT。
@@ -19,7 +26,23 @@ AVPlayer 播放 → 从播放器音频管线取 PCM → `SpeechAnalyzer` 转写 
 
 ---
 
-## 跑起来
+## 下载安装
+
+不想自己编译，直接用发布包：
+
+1. 打开 [Releases](https://github.com/zhaoyan-studio/ZYSubPlayer/releases/latest)，下载 `ZYSubPlayer-<版本>-macos26-arm64.zip`
+2. 解压，把 `ZYSubPlayer.app` 拖进「应用程序」
+3. **首次打开请右键 →「打开」**：应用没有开发者签名与公证，双击会被 Gatekeeper 拦下（也可以先执行 `xattr -dr com.apple.quarantine /Applications/ZYSubPlayer.app`）
+
+校验下载完整性：
+
+```bash
+shasum -a 256 -c ZYSubPlayer-0.1.0-macos26-arm64.zip.sha256
+```
+
+需要 macOS 26+ 与 Apple Silicon；Intel Mac 与 Windows 均不支持。
+
+## 从源码构建
 
 ```bash
 cd ZYSubPlayer

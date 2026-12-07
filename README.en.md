@@ -2,6 +2,13 @@
 
 English | [中文](README.md)
 
+[![Release](https://img.shields.io/github/v/release/zhaoyan-studio/ZYSubPlayer?label=release)](https://github.com/zhaoyan-studio/ZYSubPlayer/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/zhaoyan-studio/ZYSubPlayer/total)](https://github.com/zhaoyan-studio/ZYSubPlayer/releases)
+![Platform](https://img.shields.io/badge/macOS-26%2B%20%C2%B7%20Apple%20Silicon-black)
+[![License](https://img.shields.io/github/license/zhaoyan-studio/ZYSubPlayer)](LICENSE)
+
+**[⬇ Download the latest release](https://github.com/zhaoyan-studio/ZYSubPlayer/releases/latest)** · asset `ZYSubPlayer-0.1.0-macos26-arm64.zip` (2.5 MB)
+
 ![ZYSubPlayer generating Chinese subtitles locally](docs/screenshot.png)
 
 Plays with `AVPlayer`, taps the player's own audio pipeline for PCM, transcribes with `SpeechAnalyzer`, overlays subtitles, exports SRT. **Fully local, no telemetry, no network access.**
@@ -34,6 +41,20 @@ Most "subtitle player" projects just run a streaming ASR model and stamp the cur
 - Subtitles can be toggled off — then no speech pipeline is created at all
 - Copy current / all subtitles (⌘C), export SRT
 - Space or click the picture to play/pause, `←` / `→` seek ±10 s
+
+## Install
+
+Grab the prebuilt app instead of compiling:
+
+1. Open [Releases](https://github.com/zhaoyan-studio/ZYSubPlayer/releases/latest) and download `ZYSubPlayer-<version>-macos26-arm64.zip`
+2. Unzip and drag `ZYSubPlayer.app` into `/Applications`
+3. **First launch: right-click → Open.** The app is neither code-signed nor notarized, so a plain double-click is blocked by Gatekeeper. Alternatively run `xattr -dr com.apple.quarantine /Applications/ZYSubPlayer.app`
+
+Verify the download:
+
+```bash
+shasum -a 256 -c ZYSubPlayer-0.1.0-macos26-arm64.zip.sha256
+```
 
 ## Requirements
 
